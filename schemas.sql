@@ -7,7 +7,16 @@ CREATE TABLE Freelancer (
     email VARCHAR(100) UNIQUE NOT NULL
 ) ENGINE=InnoDB;
 
--- 2. Clients
+-- 2. Freelancer Skills (each skill stored separately)
+CREATE TABLE FreelancerSkill (
+    skill_id INT AUTO_INCREMENT PRIMARY KEY,
+    freelancer_id INT NOT NULL,
+    skill VARCHAR(100) NOT NULL,
+    FOREIGN KEY (freelancer_id) REFERENCES Freelancer(freelancer_id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 3. Clients
 CREATE TABLE Client (
     client_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -15,7 +24,7 @@ CREATE TABLE Client (
     email VARCHAR(100) UNIQUE NOT NULL
 ) ENGINE=InnoDB;
 
--- 3. Projects
+-- 4. Projects
 CREATE TABLE Project (
     project_id INT AUTO_INCREMENT PRIMARY KEY,
     client_id INT,
@@ -28,7 +37,7 @@ CREATE TABLE Project (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- 4. Proposals
+-- 5. Proposals
 CREATE TABLE Proposal (
     proposal_id INT AUTO_INCREMENT PRIMARY KEY,
     freelancer_id INT,
@@ -43,7 +52,7 @@ CREATE TABLE Proposal (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- 5. Contracts
+-- 6. Contracts
 CREATE TABLE Contract (
     contract_id INT AUTO_INCREMENT PRIMARY KEY,
     project_id INT,
