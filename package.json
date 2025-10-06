@@ -1,0 +1,27 @@
+{
+  "name": "freelancer",
+  "version": "1.0.0",
+  "description": "I want that all the people in the group should provide some contribution to the project which we are currently working on.\r Specially wrote it fr the team collaborator Mr.Shreesh Kolhatkar\r 04-10-25 Done with all the Schemas and now the pending work is to Develop the frontend.",
+  "main": "scripts.js",
+  "type":"module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DevParthAgr/FreeLancer-DBMS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DevParthAgr/FreeLancer-DBMS/issues"
+  },
+  "homepage": "https://github.com/DevParthAgr/FreeLancer-DBMS#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mysql2": "^3.15.1"
+  }
+}
